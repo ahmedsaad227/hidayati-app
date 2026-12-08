@@ -1,9 +1,9 @@
 /* Hidayati design layer. Flat colors only. The mushaf page (data-v=page|cont) keeps its original styles. */
-@font-face{font-family:'Reem Kufi Ink';src:url(fonts/ReemKufiInk.ttf) format('truetype);font-weight:400;font-display:swap}
-@font-face{font-family:ReemKufi;src:url(fonts/ReemKufi.ttf) format('truetype);font-weight:700;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/plex400.ttf) format('truetype);font-weight:400;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/plex600.ttf) format('truetype);font-weight:600;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/plex700.ttf) format('truetype);font-weight:700 900;font-display:swap}
+@font-face{font-family:'Reem Kufi Ink';src:url(fonts/ReemKufiInk.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:ReemKufi;src:url(fonts/ReemKufi.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/plex400.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/plex600.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/plex700.ttf) format('truetype');font-weight:700 900;font-display:swap}
 body:not([data-v="page"]):not([data-v="cont"]){--navy:#062D46;--teal:#00636B;--teal2:#00636B;--gold:#F3B536;--gold2:#F3B536;--cream:#FBF3E7;--card:#FFFBF3;--line:#E7D6B8;--ink:#0B2F44;--pat:url(pattern.svg)}
 body[data-night]:not([data-v="page"]):not([data-v="cont"]){--cream:#14405C;--card:#1B5070;--line:#2E6E93;--ink:#EAF4FA;--navy:#0C2E45;--pat:url(pattern-night.svg)}
 body:not([data-v="page"]):not([data-v="cont"]){font-family:'IBM Plex Sans Arabic',Cairo,system-ui,sans-serif}
