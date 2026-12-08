@@ -618,3 +618,38 @@ body[data-v="page"] #mfbtn,body[data-v="cont"] #mfbtn,body[data-v="page"] #mfeye
 body[data-v="page"] #pgpill,body[data-v="cont"] #pgpill,body:not(.mf-focus) #pgpill{bottom:calc(12px + env(safe-area-inset-bottom));height:34px}
 body[data-v="page"] #view,body[data-v="cont"] #view{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 body.mf-zen[data-v="page"] #view,body.mf-zen[data-v="cont"] #view{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+
+/* zoom stepper: shares the centre of the bar with the page chip, one value underneath */
+#zrow{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:46;display:none;align-items:center;gap:6px;direction:ltr}
+body[data-v="page"] #zrow,body[data-v="cont"] #zrow{display:flex}
+body:not(.mf-focus) #zrow{bottom:calc(80px + env(safe-area-inset-bottom))}
+#zrow #pgpill{position:static;left:auto;transform:none;bottom:auto}
+#pzminus,#pzplus{width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,199,175,.95);background:rgba(251,243,231,.92);color:#062D46;font:700 19px/1 system-ui,'Segoe UI',Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#pzminus.off,#pzplus.off{opacity:.35}
+body[data-night] #pzminus,body[data-night] #pzplus{background:rgba(20,64,92,.92);border-color:rgba(46,110,147,.95);color:#F3B536}
+
+/* logo in the drawer header, same tap target as the top-bar logo */
+.dhd .dlogo{width:30px;height:30px;border-radius:8px;border:1.5px solid #F3B536;background:#FBF3E7;object-fit:contain;flex:none;cursor:pointer}
+
+/* full-bleed mushaf page: the paper margin is gone, the frame runs to the screen edges */
+body[data-v="page"] #pgi .pg{padding-left:2px;padding-right:2px}
+/* the -/+ pair stays hidden until the wrapped reading state it drives exists */
+#zrow{display:none!important}
+/* the wrapped reading state: full width, whole words, its own size value */
+body[data-v="read"] #zrow{display:flex!important}
+body[data-v="read"] #mfbar{display:block;background:#FBF3E7;border-top-color:rgba(214,199,175,.95)}
+body[data-v="read"] #pgpill{display:block}
+body[data-v="read"] #pgpill{display:flex}
+#rw{padding:0 0 90px;background:#FBF3E7;min-height:100vh}
+#rwh{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;font:700 14px/1.2 system-ui,'Segoe UI',Tahoma,sans-serif;color:#062D46;border-bottom:1px solid rgba(214,199,175,.9);margin-bottom:10px}
+#rwh span:last-child{font-size:12px;font-weight:600;color:#00636B}
+#rwt{padding:0 16px;line-height:2.05;text-align:justify;text-align-last:right;color:#062D46}
+body[data-night] #rw,body[data-night] #rwt{background:#14405C;color:#fff}
+body[data-night][data-v="read"] #mfbar{background:#14405C;border-top-color:#2E6E93}
+body[data-night] #rwh{color:#fff;border-bottom-color:#2E6E93}
+
+/* page frame: a clean hairline edge instead of the beige paper with an orange box */
+body[data-v="page"] #pgi .pg{border:1px solid rgba(6,45,70,.16)!important;border-radius:0!important;box-shadow:none!important;background:#FFFDF8}
+body[data-night][data-v="page"] #pgi .pg{border-color:rgba(255,255,255,.18)!important;background:#1B5070}
+body[data-v="cont"] #cwi .pg{background:#FFFDF8}
+body[data-night][data-v="cont"] #cwi .pg{background:#1B5070}
