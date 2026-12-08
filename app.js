@@ -332,7 +332,10 @@ function pgPill(p){
     const zrow=document.createElement('div');zrow.id='zrow';
     const mk=(id,txt,dir)=>{const b=document.createElement('button');b.id=id;b.type='button';b.textContent=txt;
       b.setAttribute('aria-label',dir>0?'تكبير الصفحة':'تصغير الصفحة');
-      b.onclick=()=>{rfsStep(dir)};return b};
+      b.onclick=()=>{
+        if(document.body.dataset.v==='read'){if(dir<0&&RSTEPS.indexOf(RFS)<=0){go('page',{p:pgPillP||1});return}rfsStep(dir);return}
+        if(dir<0){toast('انت في وضع الصفحة');return}
+        rfsPaint();go('read',{p:pgPillP||1})};return b};
     zrow.appendChild(mk('pzminus','\u2212',-1));
     zrow.appendChild(pgPillEl);
     zrow.appendChild(mk('pzplus','+',1));
@@ -356,8 +359,9 @@ function rfsPaint(){
   const t=document.getElementById('rwt');if(t)t.style.fontSize=RFS+'px';
   const mi=document.getElementById('pzminus'),pl=document.getElementById('pzplus');
   const i=RSTEPS.indexOf(RFS);
-  if(mi)mi.classList.toggle('off',i<=0);
-  if(pl)pl.classList.toggle('off',i>=RSTEPS.length-1);
+  const inPage=document.body.dataset.v!=='read';
+  if(mi)mi.classList.toggle('off',inPage||i<=0);
+  if(pl)pl.classList.toggle('off',!inPage&&i>=RSTEPS.length-1);
   LS.set('rfs',RFS);
 }
 function rfsStep(d){
