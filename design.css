@@ -653,3 +653,10 @@ body[data-v="page"] #pgi .pg{border:1px solid rgba(6,45,70,.16)!important;border
 body[data-night][data-v="page"] #pgi .pg{border-color:rgba(255,255,255,.18)!important;background:#1B5070}
 body[data-v="cont"] #cwi .pg{background:#FFFDF8}
 body[data-night][data-v="cont"] #cwi .pg{background:#1B5070}
+
+/* single-page mode: the area around a short page is the page's own paper, so the
+   page reads edge to edge top and bottom instead of stopping above a band */
+body[data-v="page"]{background:#FFFDF8}
+body[data-v="page"] #view{background:#FFFDF8;padding-bottom:0}
+body[data-night][data-v="page"]{background:#1B5070}
+body[data-night][data-v="page"] #view{background:#1B5070}
