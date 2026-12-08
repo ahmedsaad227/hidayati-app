@@ -665,3 +665,10 @@ body[data-night][data-v="page"] #view{background:#1B5070}
 /* bottom bar belongs to the page: paper by day, navy at night, no beige strip */
 body[data-v="page"] #mfbar{background:#FFFDF8;border-top-color:rgba(6,45,70,.10)}
 body[data-night][data-v="page"] #mfbar{background:#1B5070;border-top-color:rgba(255,255,255,.14)}
+
+/* a way out of the mushaf: back control in the reading bar, both modes */
+#mfback{position:fixed;bottom:calc(52px + env(safe-area-inset-bottom));z-index:58;display:none;align-items:center;justify-content:center;width:34px;height:34px;inset-inline-start:12px;background:rgba(6,45,70,.94);color:#F3B536;border:1px solid rgba(243,181,54,.5);border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#mfback svg{width:16px;height:16px;stroke:#F3B536;fill:none}
+body[data-v="page"] #mfback,body[data-v="cont"] #mfback,body[data-v="read"] #mfback{display:flex}
+body.night #mfback{background:rgba(20,64,92,.96)}
+#mfauto{inset-inline-start:56px!important}
