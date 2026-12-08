@@ -7,6 +7,7 @@ const RECITERS=[
  ['Alafasy_128kbps','مشاري العفاسي'],['Husary_128kbps','محمود خليل الحصري'],['Minshawy_Murattal_128kbps','محمد صديق المنشاوي'],
  ['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد'],['MaherAlMuaiqly128kbps','ماهر المعيقلي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس']];
 const CITIES=[['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['الجيزة',30.0131,31.2089],['طنطا',30.7865,31.0004],['المنصورة',31.0364,31.3807],['أسيوط',27.1809,31.1837],['الأقصر',25.6872,32.6396],['أسوان',24.0889,32.8998],['الزرقا (دمياط)',31.3,31.65],['مكة المكرمة',21.3891,39.8579],['المدينة المنورة',24.5247,39.5692],['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['الدمام',26.4207,50.0888],['دبي',25.2048,55.2708],['الكويت',29.3759,47.9774],['عمّان',31.9454,35.9284],['الدار البيضاء',33.5731,-7.5898],['إسطنبول',41.0082,28.9784],['لندن',51.5074,-0.1278],['نيويورك',40.7128,-74.006]];
+let PGN=0;
 let Q=null,AZ=null,SN=["سُورَةُ ٱلْفَاتِحَةِ","سُورَةُ البَقَرَةِ","سُورَةُ آلِ عِمۡرَانَ","سُورَةُ النِّسَاءِ","سُورَةُ المَائـِدَةِ","سُورَةُ الأَنۡعَامِ","سُورَةُ الأَعۡرَافِ","سُورَةُ الأَنفَالِ","سُورَةُ التَّوۡبَةِ","سُورَةُ يُونُسَ","سُورَةُ هُودٍ","سُورَةُ يُوسُفَ","سُورَةُ الرَّعۡدِ","سُورَةُ إِبۡرَاهِيمَ","سُورَةُ الحِجۡرِ","سُورَةُ النَّحۡلِ","سُورَةُ الإِسۡرَاءِ","سُورَةُ الكَهۡفِ","سُورَةُ مَرۡيَمَ","سُورَةُ طه","سُورَةُ الأَنبِيَاءِ","سُورَةُ الحَجِّ","سُورَةُ المُؤۡمِنُونَ","سُورَةُ النُّورِ","سُورَةُ الفُرۡقَانِ","سُورَةُ الشُّعَرَاءِ","سُورَةُ النَّمۡلِ","سُورَةُ القَصَصِ","سُورَةُ العَنكَبُوتِ","سُورَةُ الرُّومِ","سُورَةُ لُقۡمَانَ","سُورَةُ السَّجۡدَةِ","سُورَةُ الأَحۡزَابِ","سُورَةُ سَبَإٍ","سُورَةُ فَاطِرٍ","سُورَةُ يسٓ","سُورَةُ الصَّافَّاتِ","سُورَةُ صٓ","سُورَةُ الزُّمَرِ","سُورَةُ غَافِرٍ","سُورَةُ فُصِّلَتۡ","سُورَةُ الشُّورَىٰ","سُورَةُ الزُّخۡرُفِ","سُورَةُ الدُّخَانِ","سُورَةُ الجَاثِيَةِ","سُورَةُ الأَحۡقَافِ","سُورَةُ مُحَمَّدٍ","سُورَةُ الفَتۡحِ","سُورَةُ الحُجُرَاتِ","سُورَةُ قٓ","سُورَةُ الذَّارِيَاتِ","سُورَةُ الطُّورِ","سُورَةُ النَّجۡمِ","سُورَةُ القَمَرِ","سُورَةُ الرَّحۡمَٰن","سُورَةُ الوَاقِعَةِ","سُورَةُ الحَدِيدِ","سُورَةُ المُجَادلَةِ","سُورَةُ الحَشۡرِ","سُورَةُ المُمۡتَحنَةِ","سُورَةُ الصَّفِّ","سُورَةُ الجُمُعَةِ","سُورَةُ المُنَافِقُونَ","سُورَةُ التَّغَابُنِ","سُورَةُ الطَّلَاقِ","سُورَةُ التَّحۡرِيمِ","سُورَةُ المُلۡكِ","سُورَةُ القَلَمِ","سُورَةُ الحَاقَّةِ","سُورَةُ المَعَارِجِ","سُورَةُ نُوحٍ","سُورَةُ الجِنِّ","سُورَةُ المُزَّمِّلِ","سُورَةُ المُدَّثِّرِ","سُورَةُ القِيَامَةِ","سُورَةُ الإِنسَانِ","سُورَةُ المُرۡسَلَاتِ","سُورَةُ النَّبَإِ","سُورَةُ النَّازِعَاتِ","سُورَةُ عَبَسَ","سُورَةُ التَّكۡوِيرِ","سُورَةُ الانفِطَارِ","سُورَةُ المُطَفِّفِينَ","سُورَةُ الانشِقَاقِ","سُورَةُ البُرُوجِ","سُورَةُ الطَّارِقِ","سُورَةُ الأَعۡلَىٰ","سُورَةُ الغَاشِيَةِ","سُورَةُ الفَجۡرِ","سُورَةُ البَلَدِ","سُورَةُ الشَّمۡسِ","سُورَةُ اللَّيۡلِ","سُورَةُ الضُّحَىٰ","سُورَةُ الشَّرۡحِ","سُورَةُ التِّينِ","سُورَةُ العَلَقِ","سُورَةُ القَدۡرِ","سُورَةُ البَيِّنَةِ","سُورَةُ الزَّلۡزَلَةِ","سُورَةُ العَادِيَاتِ","سُورَةُ القَارِعَةِ","سُورَةُ التَّكَاثُرِ","سُورَةُ العَصۡرِ","سُورَةُ الهُمَزَةِ","سُورَةُ الفِيلِ","سُورَةُ قُرَيۡشٍ","سُورَةُ المَاعُونِ","سُورَةُ الكَوۡثَرِ","سُورَةُ الكَافِرُونَ","سُورَةُ النَّصۡرِ","سُورَةُ المَسَدِ","سُورَةُ الإِخۡلَاصِ","سُورَةُ الفَلَقِ","سُورَةُ النَّاسِ"];
 /* every heavy JSON is fetched once and kept on the device, so a second visit
    and the page turn after it are not network waits */
@@ -241,7 +242,7 @@ function settings(){
 
 /* ---------- quran ---------- */
 let PG=null,ST=null,AP=null;
-const loadPages=async()=>{if(PG)return;PG=await fetchCached('data/pages.json');ST=await fetchCached('data/starts.json');AP={};PG.forEach((pg,i)=>{for(const ln in pg)for(const w of pg[ln])if(!(w[1] in AP))AP[w[1]]=i+1})};
+const loadPages=async()=>{if(PG)return;PG=await fetchCached('data/pages.json');ST=await fetchCached('data/starts.json');AP={};PG.forEach((pg,i)=>{for(const ln in pg)for(const w of pg[ln])if(!(w[1] in AP))AP[w[1]]=i+1});PGN=Math.max.apply(null,PG.map(pg=>Object.keys(pg).length))};
 const surahOfPage=p=>{let s=1;for(let i=1;i<=114;i++){if(ST[i][0]<=p)s=i;else break}return s};
 const juzStart=[1,22,42,62,82,102,121,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
 const juzOf=p=>{let j=1;juzStart.forEach((s,i)=>{if(p>=s)j=i+1});return j};
@@ -348,6 +349,10 @@ function pgPill(p){
     const eb=document.createElement('button');eb.id='mfeye';eb.type='button';eb.setAttribute('aria-label','إخفاء الأدوات');eb.innerHTML='&#128065;';
     eb.onclick=()=>mushafDrawer();
     document.getElementById('app').appendChild(eb);
+    const bb=document.createElement('button');bb.id='mfback';bb.type='button';bb.setAttribute('aria-label','رجوع');
+    bb.innerHTML=(document.getElementById('back')||{}).innerHTML||'&#8249;';
+    bb.onclick=()=>back();
+    document.getElementById('app').appendChild(bb);
   }
   if(p&&p!==pgPillP)pgPillP=p;
   pgPillEl.textContent='صفحة '+AR(pgPillP)+' · الجزء '+AR(juzOf(pgPillP));
@@ -555,9 +560,20 @@ async function fitPagePage(el){
   const cw=body.clientWidth||view.clientWidth||390;
   /* one size for every page: the constant is set by the tightest page in the
      mushaf, so no page ever cuts a word and no page is bigger than its neighbour */
-  const fs=Math.min(46,cw/PF_EM);
+  let fs=Math.min(46,cw/PF_EM);
+  /* one size for every page, and small enough for the tallest page to end above the
+     bottom bar: the cap comes from the mushaf's own line count, never from this page */
+  const barH=54,usable=Math.max(240,(window.innerHeight||844)-barH-10);
+  const nMax=(typeof PGN!=='undefined'&&PGN>0)?PGN:(el.querySelectorAll('.ln').length||1);
   el.style.setProperty('--pf',fs+'px');el.dataset.pf0=fs;
   el.querySelectorAll('.ln').forEach(l=>l.style.height=(fs*2.05)+'px');
+  /* measure this page's own chrome (header, footer, padding) at that size, then solve
+     the size at which the tallest page still ends above the bar */
+  const h0=el.getBoundingClientRect().height;
+  const chrome=Math.max(0,h0-(el.querySelectorAll('.ln').length*2.05*fs));
+  const fsFit=(usable-chrome)/(nMax*2.05);
+  if(fsFit>4&&fsFit<fs){fs=fsFit;el.style.setProperty('--pf',fs+'px');el.dataset.pf0=fs;
+    el.querySelectorAll('.ln').forEach(l=>l.style.height=(fs*2.05)+'px');}
   el.style.transform='';el.style.marginBottom='';
   /* the page face is drawn by its own page font: reveal only once that font is in */
   try{await loadFont(p);await document.fonts.load('20px p'+p)}catch(e){}
