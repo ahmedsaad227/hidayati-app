@@ -558,6 +558,7 @@ body.mf-zen[data-v="page"] #view,body.mf-zen[data-v="cont"] #view{padding-top:4p
   display:none;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid #F3B536;
   background:rgba(6,45,70,.94);color:#F3B536;font:600 12px "IBM Plex Sans Arabic",system-ui,sans-serif}
 body[data-v="page"] #pgpill,body[data-v="cont"] #pgpill{display:flex}
+body[data-v="read"] #view{padding-bottom:calc(77px + env(safe-area-inset-bottom))}
 body:not(.mf-focus) #pgpill{bottom:calc(80px + env(safe-area-inset-bottom))}
 body[data-v="cont"] #view{scroll-snap-type:y mandatory}
 body[data-v="cont"] #cwi .pg{scroll-snap-align:start;scroll-snap-stop:always}
@@ -641,7 +642,7 @@ body[data-v="read"] #zrow{display:flex!important}
 body[data-v="read"] #mfbar{display:block;background:#FBF3E7;border-top-color:rgba(214,199,175,.95)}
 body[data-v="read"] #pgpill{display:block}
 body[data-v="read"] #pgpill{display:flex}
-#rw{padding:0 0 calc(150px + env(safe-area-inset-bottom));background:#FBF3E7;min-height:100vh}
+#rw{padding:0;background:#FBF3E7;min-height:100vh}
 #rwh{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;font:700 14px/1.2 system-ui,'Segoe UI',Tahoma,sans-serif;color:#062D46;border-bottom:1px solid rgba(214,199,175,.9);margin-bottom:10px}
 #rwh span:last-child{font-size:12px;font-weight:600;color:#00636B}
 #rwt{padding:0 16px;line-height:2.05;text-align:justify;text-align-last:right;color:#062D46}
