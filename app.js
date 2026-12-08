@@ -32,7 +32,7 @@ const warmMushaf=()=>{
       try{await document.fonts.load('20px Cairo')}catch(e){}
       const last=+LS.get('lastp',1)||1;
       loadFont(last);loadFont(last+1>604?1:last+1);
-      loadQ();loadAZ();
+      loadAZ();
     }catch(e){}
   });
 };
@@ -43,6 +43,8 @@ if(LS.get('night',false))document.body.setAttribute('data-night','');
 function go(name,arg,push){
   if(push!==false&&st.cur)st.stack.push([st.cur,st.arg,view.scrollTop]);
   st.cur=name;st.arg=arg;document.body.dataset.v=name;
+  /* the full Quran text is only pulled when he actually opens the mushaf or search */
+  if(['page','cont','read','search'].includes(name)){try{loadQ()}catch(e){}}
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===({page:'quran',cont:'quran',azkarcat:'azkar',tasbih:'home'}[name]||name)));
   $('#back').hidden=!['page','cont','azkarcat','tasbih','search'].includes(name);
   $('#hbell').classList.toggle('on',Object.values(remOn()).some(Boolean));
