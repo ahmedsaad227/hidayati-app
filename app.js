@@ -26,7 +26,8 @@ const load=async()=>{await loadQ();await loadAZ()};
 /* warm what the mushaf needs while he is still looking at the home screen */
 const warmMushaf=()=>{
   const idle=window.requestIdleCallback||(f=>setTimeout(f,900));
-  idle(async()=>{
+  let armed=false;
+  const arm=()=>{if(armed)return;armed=true;idle(async()=>{
     try{
       await loadPages();
       try{await document.fonts.load('20px Cairo')}catch(e){}
@@ -34,7 +35,10 @@ const warmMushaf=()=>{
       loadFont(last);loadFont(last+1>604?1:last+1);
       loadAZ();
     }catch(e){}
-  });
+  })};
+  const afterLoad=()=>setTimeout(arm,2000);
+  if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad,{once:true});
+  ['pointerdown','touchstart','keydown','scroll'].forEach(t=>window.addEventListener(t,arm,{once:true,passive:true}));
 };
 const st={stack:[],cur:'home'};
 if(LS.get('night',false))document.body.setAttribute('data-night','');
