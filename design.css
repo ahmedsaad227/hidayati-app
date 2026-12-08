@@ -632,9 +632,10 @@ body[data-night] #pzminus,body[data-night] #pzplus{background:rgba(20,64,92,.92)
 .dhd .dlogo{width:30px;height:30px;border-radius:8px;border:1.5px solid #F3B536;background:#FBF3E7;object-fit:contain;flex:none;cursor:pointer}
 
 /* full-bleed mushaf page: the paper margin is gone, the frame runs to the screen edges */
-body[data-v="page"] #pgi .pg{padding-left:2px;padding-right:2px}
+body[data-v="page"] #pgi .pg{padding-left:10px;padding-right:10px}
 /* the -/+ pair stays hidden until the wrapped reading state it drives exists */
 #zrow{display:none!important}
+body[data-v="page"] #zrow{display:flex!important}
 /* the wrapped reading state: full width, whole words, its own size value */
 body[data-v="read"] #zrow{display:flex!important}
 body[data-v="read"] #mfbar{display:block;background:#FBF3E7;border-top-color:rgba(214,199,175,.95)}
@@ -660,3 +661,7 @@ body[data-v="page"]{background:#FFFDF8}
 body[data-v="page"] #view{background:#FFFDF8;padding-bottom:0}
 body[data-night][data-v="page"]{background:#1B5070}
 body[data-night][data-v="page"] #view{background:#1B5070}
+
+/* bottom bar belongs to the page: paper by day, navy at night, no beige strip */
+body[data-v="page"] #mfbar{background:#FFFDF8;border-top-color:rgba(6,45,70,.10)}
+body[data-night][data-v="page"] #mfbar{background:#1B5070;border-top-color:rgba(255,255,255,.14)}
