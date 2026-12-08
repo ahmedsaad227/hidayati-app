@@ -7,8 +7,34 @@ const RECITERS=[
  ['Alafasy_128kbps','مشاري العفاسي'],['Husary_128kbps','محمود خليل الحصري'],['Minshawy_Murattal_128kbps','محمد صديق المنشاوي'],
  ['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد'],['MaherAlMuaiqly128kbps','ماهر المعيقلي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس']];
 const CITIES=[['القاهرة',30.0444,31.2357],['الإسكندرية',31.2001,29.9187],['الجيزة',30.0131,31.2089],['طنطا',30.7865,31.0004],['المنصورة',31.0364,31.3807],['أسيوط',27.1809,31.1837],['الأقصر',25.6872,32.6396],['أسوان',24.0889,32.8998],['الزرقا (دمياط)',31.3,31.65],['مكة المكرمة',21.3891,39.8579],['المدينة المنورة',24.5247,39.5692],['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['الدمام',26.4207,50.0888],['دبي',25.2048,55.2708],['الكويت',29.3759,47.9774],['عمّان',31.9454,35.9284],['الدار البيضاء',33.5731,-7.5898],['إسطنبول',41.0082,28.9784],['لندن',51.5074,-0.1278],['نيويورك',40.7128,-74.006]];
-let Q=null,AZ=null;
-const load=async()=>{Q=await (await fetch('data/q.json')).json();AZ=await (await fetch('data/adhkar.json')).json()};
+let Q=null,AZ=null,SN=["سُورَةُ ٱلْفَاتِحَةِ","سُورَةُ البَقَرَةِ","سُورَةُ آلِ عِمۡرَانَ","سُورَةُ النِّسَاءِ","سُورَةُ المَائـِدَةِ","سُورَةُ الأَنۡعَامِ","سُورَةُ الأَعۡرَافِ","سُورَةُ الأَنفَالِ","سُورَةُ التَّوۡبَةِ","سُورَةُ يُونُسَ","سُورَةُ هُودٍ","سُورَةُ يُوسُفَ","سُورَةُ الرَّعۡدِ","سُورَةُ إِبۡرَاهِيمَ","سُورَةُ الحِجۡرِ","سُورَةُ النَّحۡلِ","سُورَةُ الإِسۡرَاءِ","سُورَةُ الكَهۡفِ","سُورَةُ مَرۡيَمَ","سُورَةُ طه","سُورَةُ الأَنبِيَاءِ","سُورَةُ الحَجِّ","سُورَةُ المُؤۡمِنُونَ","سُورَةُ النُّورِ","سُورَةُ الفُرۡقَانِ","سُورَةُ الشُّعَرَاءِ","سُورَةُ النَّمۡلِ","سُورَةُ القَصَصِ","سُورَةُ العَنكَبُوتِ","سُورَةُ الرُّومِ","سُورَةُ لُقۡمَانَ","سُورَةُ السَّجۡدَةِ","سُورَةُ الأَحۡزَابِ","سُورَةُ سَبَإٍ","سُورَةُ فَاطِرٍ","سُورَةُ يسٓ","سُورَةُ الصَّافَّاتِ","سُورَةُ صٓ","سُورَةُ الزُّمَرِ","سُورَةُ غَافِرٍ","سُورَةُ فُصِّلَتۡ","سُورَةُ الشُّورَىٰ","سُورَةُ الزُّخۡرُفِ","سُورَةُ الدُّخَانِ","سُورَةُ الجَاثِيَةِ","سُورَةُ الأَحۡقَافِ","سُورَةُ مُحَمَّدٍ","سُورَةُ الفَتۡحِ","سُورَةُ الحُجُرَاتِ","سُورَةُ قٓ","سُورَةُ الذَّارِيَاتِ","سُورَةُ الطُّورِ","سُورَةُ النَّجۡمِ","سُورَةُ القَمَرِ","سُورَةُ الرَّحۡمَٰن","سُورَةُ الوَاقِعَةِ","سُورَةُ الحَدِيدِ","سُورَةُ المُجَادلَةِ","سُورَةُ الحَشۡرِ","سُورَةُ المُمۡتَحنَةِ","سُورَةُ الصَّفِّ","سُورَةُ الجُمُعَةِ","سُورَةُ المُنَافِقُونَ","سُورَةُ التَّغَابُنِ","سُورَةُ الطَّلَاقِ","سُورَةُ التَّحۡرِيمِ","سُورَةُ المُلۡكِ","سُورَةُ القَلَمِ","سُورَةُ الحَاقَّةِ","سُورَةُ المَعَارِجِ","سُورَةُ نُوحٍ","سُورَةُ الجِنِّ","سُورَةُ المُزَّمِّلِ","سُورَةُ المُدَّثِّرِ","سُورَةُ القِيَامَةِ","سُورَةُ الإِنسَانِ","سُورَةُ المُرۡسَلَاتِ","سُورَةُ النَّبَإِ","سُورَةُ النَّازِعَاتِ","سُورَةُ عَبَسَ","سُورَةُ التَّكۡوِيرِ","سُورَةُ الانفِطَارِ","سُورَةُ المُطَفِّفِينَ","سُورَةُ الانشِقَاقِ","سُورَةُ البُرُوجِ","سُورَةُ الطَّارِقِ","سُورَةُ الأَعۡلَىٰ","سُورَةُ الغَاشِيَةِ","سُورَةُ الفَجۡرِ","سُورَةُ البَلَدِ","سُورَةُ الشَّمۡسِ","سُورَةُ اللَّيۡلِ","سُورَةُ الضُّحَىٰ","سُورَةُ الشَّرۡحِ","سُورَةُ التِّينِ","سُورَةُ العَلَقِ","سُورَةُ القَدۡرِ","سُورَةُ البَيِّنَةِ","سُورَةُ الزَّلۡزَلَةِ","سُورَةُ العَادِيَاتِ","سُورَةُ القَارِعَةِ","سُورَةُ التَّكَاثُرِ","سُورَةُ العَصۡرِ","سُورَةُ الهُمَزَةِ","سُورَةُ الفِيلِ","سُورَةُ قُرَيۡشٍ","سُورَةُ المَاعُونِ","سُورَةُ الكَوۡثَرِ","سُورَةُ الكَافِرُونَ","سُورَةُ النَّصۡرِ","سُورَةُ المَسَدِ","سُورَةُ الإِخۡلَاصِ","سُورَةُ الفَلَقِ","سُورَةُ النَّاسِ"];
+/* every heavy JSON is fetched once and kept on the device, so a second visit
+   and the page turn after it are not network waits */
+const fetchCached=async url=>{
+  try{
+    const c=await caches.open('hd-data');
+    const hit=await c.match(url);if(hit)return hit.json();
+    const r=await fetch(url);if(!r.ok)throw 0;
+    await c.put(url,r.clone());return r.json();
+  }catch(e){return (await fetch(url)).json()}
+};
+let QP=null,AZP=null;
+const loadQ=()=>Q?Promise.resolve(Q):(QP||(QP=fetchCached('data/q.json').then(j=>{Q=j;return Q})));
+const loadAZ=()=>AZ?Promise.resolve(AZ):(AZP||(AZP=fetchCached('data/adhkar.json').then(j=>{AZ=j;return AZ})));
+const load=async()=>{await loadQ();await loadAZ()};
+/* warm what the mushaf needs while he is still looking at the home screen */
+const warmMushaf=()=>{
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,900));
+  idle(async()=>{
+    try{
+      await loadPages();
+      try{await document.fonts.load('20px Cairo')}catch(e){}
+      const last=+LS.get('lastp',1)||1;
+      loadFont(last);loadFont(last+1>604?1:last+1);
+      loadQ();loadAZ();
+    }catch(e){}
+  });
+};
 const st={stack:[],cur:'home'};
 if(LS.get('night',false))document.body.setAttribute('data-night','');
 
@@ -23,11 +49,19 @@ function go(name,arg,push){
   if(!['page','cont'].includes(name)){document.body.classList.remove('mf-focus');document.body.classList.remove('mf-zen')}
   stopTimers();view.ontouchstart=null;view.ontouchend=null;
   if(contStop){contStop();contStop=null}
-  ({home,quran,page,cont,azkar,azkarcat,search,settings,qibla,tasbih})[name](arg);
+  ({home,quran,page,cont,read,azkar,azkarcat,search,settings,qibla,tasbih})[name](arg);
   if(push!==false)view.scrollTop=0;
 }
 function back(){const p=st.stack.pop();if(!p)return go('home',null,false);st.cur=null;go(p[0],p[1],false);view.scrollTop=p[2]}
 $('#back').innerHTML=HD_ICON('back');
+/* the app logo always leads home, from any screen and from inside the mushaf */
+function goHomeLogo(){
+  const d=document.querySelector('.drw');if(d)d.remove();
+  try{if(typeof PZ!=='undefined'&&PZ>1.001)PZ=1}catch(e){}
+  document.body.classList.remove('mf-focus');document.body.classList.remove('mf-zen');
+  go('home',null,false);
+}
+['#logo','#brand'].forEach(s=>{const el=document.querySelector(s);if(el){el.style.cursor='pointer';el.onclick=goHomeLogo}});
 {const m={home:'home',quran:'quran',azkar:'adhkar',qibla:'qibla',settings:'settings'};document.querySelectorAll('#tabs button').forEach(b=>{const i=b.querySelector('i');if(i)i.innerHTML=HD_ICON(m[b.dataset.go])})}
 $('#back').onclick=back;
 $('#hsearch').innerHTML=HD_ICON('search');$('#hbell').innerHTML=HD_ICON('bell');
@@ -207,7 +241,7 @@ function settings(){
 
 /* ---------- quran ---------- */
 let PG=null,ST=null,AP=null;
-const loadPages=async()=>{if(PG)return;PG=await (await fetch('data/pages.json')).json();ST=await (await fetch('data/starts.json')).json();AP={};PG.forEach((pg,i)=>{for(const ln in pg)for(const w of pg[ln])if(!(w[1] in AP))AP[w[1]]=i+1})};
+const loadPages=async()=>{if(PG)return;PG=await fetchCached('data/pages.json');ST=await fetchCached('data/starts.json');AP={};PG.forEach((pg,i)=>{for(const ln in pg)for(const w of pg[ln])if(!(w[1] in AP))AP[w[1]]=i+1})};
 const surahOfPage=p=>{let s=1;for(let i=1;i<=114;i++){if(ST[i][0]<=p)s=i;else break}return s};
 const juzStart=[1,22,42,62,82,102,121,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
 const juzOf=p=>{let j=1;juzStart.forEach((s,i)=>{if(p>=s)j=i+1});return j};
@@ -278,7 +312,7 @@ function ayahMenu(s,a){
     const k=b.dataset.k;close();
     if(k==='copy'){copyText(txt+' ﴿'+AR(a)+'﴾ — '+Q[s-1].name);toast('تم نسخ الآية')}
     else if(k==='note'){const v=prompt('ملاحظتك على الآية',note);if(v!==null){const n=LS.get('notes',{});if(v.trim())n[bmKey(s,a)]=v.trim();else delete n[bmKey(s,a)];LS.set('notes',n);toast(v.trim()?'تم حفظ الملاحظة':'تم حذف الملاحظة')}}
-    else if(k==='bm'){const o=bmsGet();if(o[bmKey(s,a)]){delete o[bmKey(s,a)];toast('تم إزالة العلامة')}else{o[bmKey(s,a)]=1;toast('تم وضع علامة')}LS.set('bms',o);paintMarks()}
+    else if(k==='bm'){const o=bmsGet();if(o[bmKey(s,a)]){delete o[bmKey(s,a)];toast('تم إزالة العلامة')}else{o[bmKey(s,a)]=1;toast('تم وضع علامة');if(asPause)asPause()}LS.set('bms',o);paintMarks()}
     else if(k==='save'){LS.set('mark',{s:s,a:a,p:LS.get('lastp',1)});toast('تم حفظ آخر قراءة')}
     else if(k==='share')shareAyah(s,a,txt);
     else if(k==='play')playAyah(s,a);
@@ -295,7 +329,14 @@ function pgPill(p){
       if(n>=1&&n<=604){if(document.body.dataset.v==='cont')go('cont',{p:n});else go('page',{p:n})}
       else toast('رقم الصفحة من ١ لـ ٦٠٤');
     };
-    document.getElementById('app').appendChild(pgPillEl);
+    const zrow=document.createElement('div');zrow.id='zrow';
+    const mk=(id,txt,dir)=>{const b=document.createElement('button');b.id=id;b.type='button';b.textContent=txt;
+      b.setAttribute('aria-label',dir>0?'تكبير الصفحة':'تصغير الصفحة');
+      b.onclick=()=>{rfsStep(dir)};return b};
+    zrow.appendChild(mk('pzminus','\u2212',-1));
+    zrow.appendChild(pgPillEl);
+    zrow.appendChild(mk('pzplus','+',1));
+    document.getElementById('app').appendChild(zrow);
 
     const barEl=document.createElement('div');barEl.id='mfbar';document.getElementById('app').appendChild(barEl);
     const ab=document.createElement('button');ab.id='mfauto';ab.type='button';ab.setAttribute('aria-label','التصفح التلقائي');ab.textContent='⏱';
@@ -308,6 +349,54 @@ function pgPill(p){
   if(p&&p!==pgPillP)pgPillP=p;
   pgPillEl.textContent='صفحة '+AR(pgPillP)+' · الجزء '+AR(juzOf(pgPillP));
 }
+/* ---------- wrapped reading state: same page, same glyph font, whole words ---------- */
+let RFS=+LS.get('rfs',32)||32;
+const RSTEPS=[26,30,32,36,40,44,48];
+function rfsPaint(){
+  const t=document.getElementById('rwt');if(t)t.style.fontSize=RFS+'px';
+  const mi=document.getElementById('pzminus'),pl=document.getElementById('pzplus');
+  const i=RSTEPS.indexOf(RFS);
+  if(mi)mi.classList.toggle('off',i<=0);
+  if(pl)pl.classList.toggle('off',i>=RSTEPS.length-1);
+  LS.set('rfs',RFS);
+}
+function rfsStep(d){
+  let i=RSTEPS.indexOf(RFS);if(i<0)i=RSTEPS.indexOf(32);
+  i=Math.max(0,Math.min(RSTEPS.length-1,i+d));
+  RFS=RSTEPS[i];rfsPaint();
+}
+async function read(arg){
+  await loadPages();
+  const p=Math.min(604,Math.max(1,(arg&&arg.p)||+LS.get('lastp',1)||1));
+  title('قراءة مريحة');LS.set('lastp',p);
+  view.innerHTML='<div id="rw"><div id="rwh"><span>'+(SN?SN[surahOfPage(p)-1]:'')+'</span><span>الجزء '+AR(juzOf(p))+'</span></div><div id="rwt"></div></div>';
+  document.body.classList.add('mf-focus','mf-zen');
+  pgPill(p);
+  try{await loadFont(p);await document.fonts.load('20px p'+p)}catch(e){}
+  const toks=[];const pg=PG[p-1];
+  Object.keys(pg).sort((x,y)=>+x-+y).forEach(ln=>{pg[ln].forEach(w=>toks.push(w[0]))});
+  const box=$('#rwt');box.style.fontFamily='p'+p;
+  const probe=document.createElement('span');
+  probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-family:p'+p+';font-size:'+RFS+'px';
+  document.body.appendChild(probe);
+  const wd=toks.map(t=>{probe.textContent=t;return probe.getBoundingClientRect().width});
+  probe.remove();
+  const sorted=[...wd].sort((x,y)=>x-y);const med=sorted[Math.floor(sorted.length/2)]||0;
+  const out=[];
+  toks.forEach((t,k)=>{
+    /* a standalone pause mark must never be split from the word it belongs to */
+    if(out.length&&med&&wd[k]<med*0.55)out[out.length-1]=out[out.length-1]+'\u00a0'+t;
+    else out.push(t);
+  });
+  box.innerHTML=out.map(t=>'<span style="white-space:nowrap">'+t+'</span>').join(' ');
+  rfsPaint();
+  /* two fingers do the same job as the buttons here, on the same single value */
+  const w=$('#rw');let d0=0,lastR=1;
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  w.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=dist(e.touches);lastR=1}},{passive:true});
+  w.addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){lastR=dist(e.touches)/d0;e.preventDefault()}},{passive:false});
+  w.addEventListener('touchend',()=>{if(d0){if(lastR>1.15)rfsStep(1);else if(lastR<0.87)rfsStep(-1)}d0=0;lastR=1});
+}
 /* ---------- mushaf drawer (all mushaf chrome lives here) ---------- */
 let contCtl=null;
 function mushafDrawer(){
@@ -316,12 +405,13 @@ function mushafDrawer(){
   const p=LS.get('lastp',1);
   const w=document.createElement('div');w.className='drw';
   const row=(k,ic,label,extra)=>'<button class="dr" data-k="'+k+'">'+HD_ICON(ic)+'<span>'+label+'</span>'+(extra||'')+'</button>';
-  w.innerHTML='<div class="drpanel"><div class="dhd"><b>المصحف</b><span class="dpg">صفحة '+AR(p)+' · الجزء '+AR(juzOf(p))+'</span><button class="ic" id="dx" aria-label="قفل">'+HD_ICON('close')+'</button></div>'
+  w.innerHTML='<div class="drpanel"><div class="dhd"><img class="dlogo" src="logo.png" alt="هدايتي" role="button"><b>المصحف</b><span class="dpg">صفحة '+AR(p)+' · الجزء '+AR(juzOf(p))+'</span><button class="ic" id="dx" aria-label="قفل">'+HD_ICON('close')+'</button></div>'
    +'<div class="dseg"><button data-m="v" class="'+(mode==='v'?'on':'')+'">مصحف رأسي</button><button data-m="h" class="'+(mode==='h'?'on':'')+'">مصحف أفقي</button></div>'
    +'<div class="dlist">'
    +row('auto','clock','التصفح التلقائي')
    +'<div class="dauto" id="dauto"><button class="pp" id="dplay">▶</button><div class="pv"><b id="dpace">الجزء في '+AR(contCtl?contCtl.pace():20)+' دقيقة</b><small>تصفح تلقائي</small></div><div class="pstp"><button class="pm" id="dplus">+</button><button class="pm" id="dminus">−</button></div></div>'
    +row('idx','library','الفهرس')
+   +row('read','book','قراءة مريحة')
    +row('search','search','البحث')
    +row('bms','bookmark','العلامات','<span class="dpg" id="dbms">'+AR(Object.keys(bmsGet()).length)+'</span>')
    +row('hifz','khatmah','التحفيظ')
@@ -331,9 +421,11 @@ function mushafDrawer(){
   const close=()=>w.remove();
   w.onclick=e=>{if(e.target===w)close()};
   w.querySelector('#dx').onclick=close;
+  const dl=w.querySelector('.dlogo');if(dl)dl.onclick=()=>{close();goHomeLogo()};
   w.querySelectorAll('.dseg button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;close();go(m==='v'?'cont':'page',{p:LS.get('lastp',1)})});
   w.querySelector('[data-k="auto"]').onclick=()=>{const a=w.querySelector('#dauto');a.classList.toggle('open')};
   w.querySelector('[data-k="idx"]').onclick=()=>{close();idxSheet(st.cur==='cont'?'cont':'page',LS.get('lastp',1))};
+  const rr=w.querySelector('[data-k="read"]');if(rr)rr.onclick=()=>{close();go('read',{p:+LS.get('lastp',1)||1})};
   w.querySelector('[data-k="search"]').onclick=()=>{close();go('search')};
   w.querySelector('[data-k="bms"]').onclick=()=>{close();bmSheet()};
   w.querySelector('[data-k="night"]').onclick=()=>{const n=!document.body.hasAttribute('data-night');n?document.body.setAttribute('data-night',''):document.body.removeAttribute('data-night');LS.set('night',n);w.querySelector('.dtog').classList.toggle('on',n)};
@@ -430,7 +522,7 @@ function idxSheet(mode,curPage){
 
 function toggleBm(s,a){const o=bmsGet(),k=bmKey(s,a);
   if(o[k]){delete o[k];toast('اتشالت العلامة')}
-  else{o[k]=1;toast('اتحفظت علامة · '+Q[s-1].name.replace('سُورَةُ ','')+' · آية '+AR(a))}
+  else{o[k]=1;toast('اتحفظت علامة · '+Q[s-1].name.replace('سُورَةُ ','')+' · آية '+AR(a));if(asPause)asPause()}
   LS.set('bms',o);
   document.querySelectorAll('.w[data-v="'+(s*1000+a)+'"]').forEach(x=>x.classList.toggle('bm',!!o[k]));
 }
@@ -443,20 +535,22 @@ function pageEl(p){
   for(let s=1;s<=114;s++)if(ST[s][0]===p){const L=ST[s][1];if(s===1||s===9)hdr[L-1]={h:s};else{hdr[L-2]={h:s};hdr[L-1]={b:1}}}
   let html='';
   for(let l=1;l<=15;l++){
-    if(hdr[l]&&hdr[l].h&&!pg[l])html+=`<div class="ln sh"><div class="shf"><span>${Q[hdr[l].h-1].name}</span></div></div>`;
+    if(hdr[l]&&hdr[l].h&&!pg[l])html+=`<div class="ln sh"><div class="shf"><span>${SN?SN[hdr[l].h-1]:''}</span></div></div>`;
     else if(hdr[l]&&hdr[l].b&&!pg[l])html+=`<div class="ln bs">${BSM}</div>`;
     else if(pg[l])html+=`<div class="ln q" style="font-family:p${p}">${pg[l].map(w=>`<span class="w${w[2]?' aw':''}" data-v="${w[1]}">${w[0]}</span>`).join(' ')}</div>`;
     else html+='<div class="ln"></div>';
   }
-  el.innerHTML=`<div class="pbar"><span>${Q[surahOfPage(p)-1].name.replace('سُورَةُ ','سورة ')}</span><span>الجزء ${AR(juzOf(p))}</span></div><div class="pbody">${html}</div><div class="pnum">${AR(p)}</div>`;
+  el.innerHTML=`<div class="pbar"><span>${(SN?SN[surahOfPage(p)-1]:'').replace('سُورَةُ ','سورة ')}</span><span>الجزء ${AR(juzOf(p))}</span></div><div class="pbody">${html}</div><div class="pnum">${AR(p)}</div>`;
   el.querySelectorAll('.w.aw').forEach(w=>{const v=+w.dataset.v;if(bmsGet()[bmKey(Math.floor(v/1000),v%1000)])w.classList.add('bm')})
   return el;
 }
-const PF_EM=21.8;            /* widest line across the 604 pages, in em (measured) */
+const PF_EM=19.6;            /* widest line across the 604 pages, in em (measured) */
 async function fitPagePage(el){
   const p=+el.dataset.p;
   const body=el.querySelector('.pbody');if(!body)return;
   const cw=body.clientWidth||view.clientWidth||390;
+  /* one size for every page: the constant is set by the tightest page in the
+     mushaf, so no page ever cuts a word and no page is bigger than its neighbour */
   const fs=Math.min(46,cw/PF_EM);
   el.style.setProperty('--pf',fs+'px');el.dataset.pf0=fs;
   el.querySelectorAll('.ln').forEach(l=>l.style.height=(fs*2.05)+'px');
@@ -466,13 +560,12 @@ async function fitPagePage(el){
   el.classList.add('ok');
   /* one layout read: shrink this page only if it would overflow the box or run under the bottom bar */
   const sw=body.scrollWidth;
-  const availH=(view.clientHeight||window.innerHeight)-66;
   const h=el.getBoundingClientRect().height;
   let k=1;
   if(sw>cw+1)k=Math.min(k,cw/sw);
-  if(h>availH&&h>0)k=Math.min(k,availH/h);
+  /* no height shrink: the page may run past the bottom of the screen and scroll */
   if(k<0.995){el.style.transformOrigin='top center';el.style.transform='scale('+k+')';el.style.marginBottom=(-(h-h*k))+'px';el.style.marginTop='0'}
-  else{el.style.transform='';el.style.marginBottom='';el.style.marginTop=Math.max(0,Math.round((availH-h)/2))+'px'}
+  else{el.style.transform='';el.style.marginBottom='';el.style.marginTop='2px'}
 }
 async function fitPage(el,pass,factor){
   const p=+el.dataset.p;
@@ -483,8 +576,9 @@ async function fitPage(el,pass,factor){
   const body=el.querySelector('.pbody'),cw=body.clientWidth;if(!cw)return;
   const availH=Math.max(150,(view.clientHeight||window.innerHeight)-26);
   let fs=20;el.style.setProperty('--pf',fs+'px');
-  let mx=0;el.querySelectorAll('.ln.q').forEach(l=>{l.style.display='inline-block';l.style.whiteSpace='nowrap';l.style.width='auto';const w=l.getBoundingClientRect().width;if(w>mx)mx=w;l.style.display='';l.style.whiteSpace='';l.style.width=''});
-  if(mx>0){fs=Math.min(fs*cw/mx*0.985,46);}
+  /* the same single constant the horizontal page uses: every page identical */
+  fs=Math.min(46,cw/PF_EM);
+  if(!fontOk||fs>30)fs=Math.min(fs,fontOk?24:19);
   if(!fontOk||fs>30)fs=Math.min(fs,fontOk?24:19);
   if(factor)fs=fs*factor;
   el.style.setProperty('--pf',fs+'px');el.dataset.pf0=fs;
@@ -561,32 +655,103 @@ function pzApply(wrap,inner){
   if(!wrap||!inner||pzBusy)return;
   pzBusy=true;
   try{
+    let sp=wrap.querySelector('.pzs');
     if(PZ>1.001){
-      inner.style.transform='';
-      inner.style.zoom=PZ;
-      document.body.classList.add('zoomed');pzChip();
+      if(!inner.__w||!inner.__h){inner.__w=inner.offsetWidth;inner.__h=inner.offsetHeight}
+      const w=inner.__w,h=inner.__h;
+      if(!w||!h)return;
+      if(!sp){sp=document.createElement('div');sp.className='pzs';wrap.appendChild(sp)}
+      sp.style.width=(w*PZ)+'px';sp.style.height=(h*PZ)+'px';
+      wrap.style.position='relative';
+      inner.style.position='absolute';inner.style.top='0';inner.style.right='0';
+      inner.style.width=w+'px';inner.style.height=h+'px';
+      inner.style.transformOrigin='top right';
+      inner.style.transform='scale('+PZ+')';
+      document.body.classList.add('zoomed');pzChip();pzPaint();
     }else{
-      inner.style.transform='';inner.style.zoom='';PZX=0;
-      document.body.classList.remove('zoomed');
+      if(sp)sp.remove();
+      inner.style.position='';inner.style.top='';inner.style.right='';
+      inner.style.width='';inner.style.height='';
+      inner.style.transform='';inner.style.transformOrigin='';inner.__w=0;inner.__h=0;PZX=0;
+      document.body.classList.remove('zoomed');pzPaint();
     }
   }finally{pzBusy=false}
 }
+function pzReading(){return ['page','cont'].includes(document.body.dataset.v)}
+function pzLineWidths(el){
+  const Z=PZ||1,out=[];
+  el.querySelectorAll('.ln.q').forEach(l=>{
+    const ws=l.querySelectorAll('.w');if(!ws.length)return;
+    const a=ws[0].getBoundingClientRect(),b=ws[ws.length-1].getBoundingClientRect();
+    out.push((Math.max(a.right,b.right)-Math.min(a.left,b.left))/Z);
+  });
+  return out;
+}
+function pzWidest(el){const w=pzLineWidths(el);return w.length?Math.max(...w):0}
+/* reading zoom snaps: 1x -> the whole page at the size its own widest line allows
+   (every line on that page fits the width, nothing cut) -> one step bigger, where
+   the longest lines run past the edges. */
+const PZ_STEPS=[1,1.3,1.6,2.0];
+function pzSteps(el){return PZ_STEPS}
+function pzPaint(){
+  const mi=document.getElementById('pzminus'),pl=document.getElementById('pzplus');
+  if(mi)mi.classList.toggle('off',PZ<=1.001);
+  if(pl)pl.classList.toggle('off',PZ>=PZ_STEPS[PZ_STEPS.length-1]-0.001);
+}
+function pzScrollTo(ln,wrap,right){
+  const cands=[wrap,view].filter(Boolean);
+  const lr=ln.getBoundingClientRect();
+  cands.forEach(sc=>{const sr=sc.getBoundingClientRect();
+    if(sc.scrollHeight>sc.clientHeight+2){sc.scrollTop+=(lr.top+lr.height/2)-(sr.top+sc.clientHeight/2)}
+    if(sc.scrollWidth>sc.clientWidth+2){
+      /* the line starts at the right edge in RTL: land on its beginning, not its middle */
+      sc.scrollLeft+=right?(lr.right-(sr.left+sc.clientWidth)):(lr.left+lr.width/2-(sr.left+sc.clientWidth/2));
+    }});
+}
+function pzSnap(dir,cx,cy){
+  if(!pzT||pzReading())return;const wrap=pzT.wrap,inner=pzT.inner;
+  if(cx==null){const vr=view.getBoundingClientRect();cx=vr.left+vr.width/2;cy=vr.top+Math.min(vr.height,window.innerHeight)/2}
+  const t=document.elementFromPoint(cx,cy);
+  const el=(t&&t.closest&&t.closest('.pg'))||inner.querySelector('.pg');
+  if(!el)return;
+  const ln=(t&&t.closest&&t.closest('.ln.q'))||el.querySelector('.ln.q');
+  const st=pzSteps(el);let i=0,best=1e9;
+  st.forEach((s,k)=>{const d=Math.abs(s-PZ);if(d<best){best=d;i=k}});
+  i=Math.max(0,Math.min(st.length-1,i+(dir>0?1:-1)));
+  PZ=st[i]<1.02?1:st[i];LS.set('pz',PZ);
+  pzApply(wrap,inner);
+  if(PZ===1){try{wrap.scrollLeft=0;wrap.scrollTop=0;view.scrollLeft=0}catch(e){}return}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{try{pzScrollTo(ln,wrap,true)}catch(e){}}));
+}
 function pzBind(wrap,inner){
   if(!wrap||!inner)return;pzT={wrap,inner};pzApply(wrap,inner);
-  /* the mushaf page is a fixed 15-line layout that already fills the screen width,
-     so magnifying it can only push words off both edges or reflow the lines.
-     No pinch in the reading views; the page is read at full width. */
-  if(['page','cont'].includes(document.body.dataset.v))return;
-  let d0=0,z0=1,lastTap=0;
+  let d0=0,z0=1,lastTap=0,lastR=1,mid={x:0,y:0};
   const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  const midpoint=t=>({x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2});
+  /* the mushaf page is never magnified: a bigger page can only cut words.
+     The pinch belongs to the wrapped reading state, not to the page. */
+  if(pzReading())return;
   wrap.addEventListener('touchstart',e=>{
-    if(e.touches.length===2){d0=dist(e.touches);z0=PZ;return}
+    if(e.touches.length===2){d0=dist(e.touches);z0=PZ;lastR=1;mid=midpoint(e.touches);return}
     if(e.touches.length===1){const now=Date.now();if(now-lastTap<320){pzSet(PZ>1.01?1:2);lastTap=0}else lastTap=now}
   },{passive:true});
   wrap.addEventListener('touchmove',e=>{
-    if(e.touches.length===2&&d0){e.preventDefault();pzSet(z0*dist(e.touches)/d0)}
+    if(e.touches.length===2&&d0){
+      lastR=dist(e.touches)/d0;mid=midpoint(e.touches);
+      if(pzReading()){e.preventDefault();return}
+      e.preventDefault();pzSet(z0*lastR)
+    }
   },{passive:false});
-  wrap.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0;if(PZ>1.01)LS.set('pz',PZ)});
+  wrap.addEventListener('touchend',e=>{
+    if(d0){
+      if(pzReading()){
+        if(lastR>1.15)pzSnap(1,mid.x,mid.y);
+        else if(lastR<0.87)pzSnap(-1,mid.x,mid.y);
+      }
+      d0=0;lastR=1;
+    }
+    if(PZ>1.01)LS.set('pz',PZ)
+  });
 }
 
 /* tap the page to hide the bottom bar (and tap again to bring it back).
@@ -649,7 +814,7 @@ async function page(arg){
   if(arg.ayah)setTimeout(refreshCur,300);
 }
 let scrollRaf=null;
-let asBarSync=null;
+let asBarSync=null,asPause=null;
 async function cont(arg){
   await loadPages();title(arg&&arg.auto?'التصفح التلقائي':'القراءة المتصلة');
   if(PZ>1.001){PZ=1;PZX=0;LS.set('pz',1)}
@@ -674,7 +839,8 @@ async function cont(arg){
   let run=false,acc=0,last=0;
   const step=t=>{if(!run)return;if(last){const pgEl=w.querySelector('.pg');const ph=(pgEl?pgEl.offsetHeight:800);acc+=(t-last)/1000*ph/(mpp()*60);const d=Math.floor(acc);if(d){view.scrollTop+=d;acc-=d}}last=t;scrollRaf=requestAnimationFrame(step)};
   const stop=()=>{run=false;cancelAnimationFrame(scrollRaf)};
-  view.addEventListener('touchstart',()=>{if(run){stop();if(asBarSync)asBarSync()}},{passive:true});
+  /* scrolling the page by hand must not stop auto-scroll: it carries on from where he left it */
+  asPause=()=>{if(run){stop();if(asBarSync)asBarSync()}};
   pzBind(pz,w);
   if(arg&&arg.auto){
     const bar=document.createElement('div');bar.className='asbar';bar.id='asbar';
@@ -686,7 +852,7 @@ async function cont(arg){
     bar.querySelector('#asx').onclick=()=>{stop();go('page',{p:+LS.get('lastp',1)||1})};
     start();asBarSync();
   }
-  contStop=()=>{stop();view.onscroll=null;const b=document.getElementById('asbar');if(b)b.remove();asBarSync=null};
+  contStop=()=>{stop();asPause=null;view.onscroll=null;const b=document.getElementById('asbar');if(b)b.remove();asBarSync=null};
 }
 let contStop=null;
 
@@ -792,7 +958,8 @@ function tasbih(){
   $('#tr').onclick=()=>{S={z:S.z,n:0,r:0,tot:0,tg:S.tg};sv();draw()};
 }
 
-load().then(()=>{if(!LS.get('onb',0))onboarding();else{go('home',null,false);schedule()}});
+if(!LS.get('onb',0))onboarding();else{go('home',null,false);schedule()}
+warmMushaf();
 window.__hd={go};
 })();
 
